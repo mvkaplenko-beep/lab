@@ -1,0 +1,146 @@
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+const int MAX_N = 50;
+
+// Введення коректного розміру масиву (від 2 до 50)
+int inputSize() {
+    int n;
+    while (true) {
+        cout << "Enter array size N (2..50): ";
+        cin >> n;
+        if (cin.fail() || n < 2 || n > MAX_N) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Error! Enter integer from 2 to 50." << endl;
+        } else {
+            return n;
+        }
+    }
+}
+
+// Введення елементів масиву
+void inputArray(double arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        while (true) {
+            cout << "Element [" << i + 1 << "]: ";
+            cin >> arr[i];
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Error! Enter a number." << endl;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+// Виведення масиву в рядок у порядку зростання індексів
+void printArray(const double arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+// Завдання 1 (Array39): підрахунок кількості проміжків монотонності
+int countMonotonicity(const double arr[], int n) {
+    int count = 0;
+    int dir = 0; // 1 - зростання, -1 - спадання, 0 - немає напрямку
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > arr[i - 1]) {
+            if (dir != 1) {
+                count++;
+                dir = 1;
+            }
+        } else if (arr[i] < arr[i - 1]) {
+            if (dir != -1) {
+                count++;
+                dir = -1;
+            }
+        } else {
+            // Якщо елементи рівні, поточний проміжок монотонності переривається
+            dir = 0;
+        }
+    }
+    return count;
+}
+
+// Завдання 2 (Array71): зміна порядку елементів масиву на зворотний без додаткового масиву
+void reverseArray(double arr[], int n) {
+    for (int i = 0; i < n / 2; i++) {
+        double temp = arr[i];
+        arr[i] = arr[n - 1 - i];
+        arr[n - 1 - i] = temp;
+    }
+}
+
+// Процедура виконання Завдання 1 (без параметрів)
+void taskArray39() {
+    double arr[MAX_N];
+    int n = inputSize();
+    inputArray(arr, n);
+
+    cout << "Array: ";
+    printArray(arr, n);
+
+    int intervals = countMonotonicity(arr, n);
+    cout << "Monotonicity intervals count: " << intervals << endl;
+}
+
+// Процедура виконання Завдання 2 (без параметрів)
+void taskArray71() {
+    double arr[MAX_N];
+    int n = inputSize();
+    inputArray(arr, n);
+
+    cout << "Original array: ";
+    printArray(arr, n);
+
+    reverseArray(arr, n);
+
+    cout << "Reversed array: ";
+    printArray(arr, n);
+}
+
+int main() {
+    int choice;
+
+    // Багаторазовий вибір завдання у меню
+    do {
+        cout << "\n--- MENU ---" << endl;
+        cout << "1. Task 1 (Array39 - Monotonicity intervals)" << endl;
+        cout << "2. Task 2 (Array71 - Reverse array)" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Choice: ";
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input!" << endl;
+            choice = -1;
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                taskArray39();
+                break;
+            case 2:
+                taskArray71();
+                break;
+            case 0:
+                cout << "Exit." << endl;
+                break;
+            default:
+                cout << "Wrong option!" << endl;
+                break;
+        }
+    } while (choice != 0);
+
+    return 0;
+}
