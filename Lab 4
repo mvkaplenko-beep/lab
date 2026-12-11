@@ -1,0 +1,157 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+// Prototypes
+void RectPS(double x1, double y1, double x2, double y2, double& P, double& S);
+bool IsPower5(int K);
+
+bool inputInt26(int& K);
+int calcInt26(int K);
+void printInt26(int res);
+
+void runProc5();
+void runProc26();
+void runInt26();
+
+int main() {
+    int choice;
+    cout << "Select task:" << endl;
+    cout << "1. Proc5 (Rectangle perimeter and area)" << endl;
+    cout << "2. Proc26 (Count powers of 5)" << endl;
+    cout << "3. Integer26 (Day of the week)" << endl;
+    cout << "0. Exit" << endl;
+    cout << "> ";
+
+    if (!(cin >> choice)) {
+        cout << "Input error!" << endl;
+        return 0;
+    }
+
+    switch (choice) {
+        case 1:
+            runProc5();
+            break;
+        case 2:
+            runProc26();
+            break;
+        case 3:
+            runInt26();
+            break;
+        case 0:
+            break;
+        default:
+            cout << "Wrong menu item." << endl;
+            break;
+    }
+
+    return 0;
+}
+
+// Task 1: Proc5
+void RectPS(double x1, double y1, double x2, double y2, double& P, double& S) {
+    double sideA = abs(x1 - x2);
+    double sideB = abs(y1 - y2);
+    P = 2 * (sideA + sideB);
+    S = sideA * sideB;
+}
+
+// Task 1: Proc26 (recursion instead of loop)
+bool IsPower5(int K) {
+    if (K == 1) return true;
+    if (K <= 0 || K % 5 != 0) return false;
+    return IsPower5(K / 5);
+}
+
+// Task 2: Integer26 (3 functions)
+bool inputInt26(int& K) {
+    cout << "Enter K (1..365): ";
+    if (!(cin >> K)) {
+        return false;
+    }
+    if (K < 1 || K > 365) {
+        return false;
+    }
+    return true;
+}
+
+int calcInt26(int K) {
+    return (K % 7) + 1;
+}
+
+void printInt26(int res) {
+    cout << "Day of week: " << res << endl;
+}
+
+// Task 3: Procedures without parameters
+void runProc5() {
+    double x1, y1, x2, y2, p, s;
+
+    cout << "Rect 1 (x1 y1 x2 y2): ";
+    if (cin >> x1 >> y1 >> x2 >> y2) {
+        RectPS(x1, y1, x2, y2, p, s);
+        cout << "P = " << p << ", S = " << s << endl;
+    } else {
+        cout << "Invalid input!" << endl;
+        return;
+    }
+
+    cout << "Rect 2 (x1 y1 x2 y2): ";
+    if (cin >> x1 >> y1 >> x2 >> y2) {
+        RectPS(x1, y1, x2, y2, p, s);
+        cout << "P = " << p << ", S = " << s << endl;
+    } else {
+        cout << "Invalid input!" << endl;
+        return;
+    }
+
+    cout << "Rect 3 (x1 y1 x2 y2): ";
+    if (cin >> x1 >> y1 >> x2 >> y2) {
+        RectPS(x1, y1, x2, y2, p, s);
+        cout << "P = " << p << ", S = " << s << endl;
+    } else {
+        cout << "Invalid input!" << endl;
+        return;
+    }
+}
+
+void runProc26() {
+    int a1, a2, a3, a4, a5, a6, a7, a8, a9, a10;
+    cout << "Enter 10 positive integers: ";
+
+    if (!(cin >> a1 >> a2 >> a3 >> a4 >> a5 >> a6 >> a7 >> a8 >> a9 >> a10)) {
+        cout << "Invalid input!" << endl;
+        return;
+    }
+
+    if (a1 <= 0 || a2 <= 0 || a3 <= 0 || a4 <= 0 || a5 <= 0 ||
+        a6 <= 0 || a7 <= 0 || a8 <= 0 || a9 <= 0 || a10 <= 0) {
+        cout << "Numbers must be > 0!" << endl;
+        return;
+    }
+
+    int cnt = 0;
+    cnt += IsPower5(a1);
+    cnt += IsPower5(a2);
+    cnt += IsPower5(a3);
+    cnt += IsPower5(a4);
+    cnt += IsPower5(a5);
+    cnt += IsPower5(a6);
+    cnt += IsPower5(a7);
+    cnt += IsPower5(a8);
+    cnt += IsPower5(a9);
+    cnt += IsPower5(a10);
+
+    cout << "Result: " << cnt << endl;
+}
+
+void runInt26() {
+    int k;
+    if (!inputInt26(k)) {
+        cout << "Error: incorrect K value." << endl;
+        return;
+    }
+    int ans = calcInt26(k);
+    printInt26(ans);
+}
